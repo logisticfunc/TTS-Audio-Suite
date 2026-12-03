@@ -289,6 +289,9 @@ class Qwen3TTSEngine:
         """
         self._ensure_model_loaded()
         self._check_and_reload_device()
+        seed = kwargs.pop("seed", 0)
+        if seed > 0:
+            torch.manual_seed(seed)
 
         print(f"🌍 Qwen3-TTS CustomVoice: Using language='{language}' with speaker='{speaker}'")
 
@@ -332,6 +335,9 @@ class Qwen3TTSEngine:
         """
         self._ensure_model_loaded()
         self._check_and_reload_device()
+        seed = kwargs.pop("seed", 0)
+        if seed > 0:
+            torch.manual_seed(seed)
 
         print(f"🌍 Qwen3-TTS VoiceDesign: Using language='{language}'")
 
@@ -377,6 +383,9 @@ class Qwen3TTSEngine:
         """
         self._ensure_model_loaded()
         self._check_and_reload_device()
+        seed = kwargs.pop("seed", 0)
+        if seed > 0:
+            torch.manual_seed(seed)
 
         print(f"🌍 Qwen3-TTS VoiceClone: Using language='{language}' (x_vector_only={x_vector_only_mode})")
 

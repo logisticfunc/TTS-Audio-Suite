@@ -407,6 +407,7 @@ class Qwen3TTSEngineAdapter:
             temperature=params.get('temperature', 0.9),
             repetition_penalty=params.get('repetition_penalty', 1.05),
             max_new_tokens=max_new_tokens,
+            seed=params.get('seed', 0),
             streamer=streamer  # Use transformers streamer kwarg
         )
 
@@ -490,6 +491,7 @@ class Qwen3TTSEngineAdapter:
             temperature=params.get('temperature', 0.9),
             repetition_penalty=params.get('repetition_penalty', 1.05),
             max_new_tokens=max_new_tokens,
+            seed=params.get('seed', 0),
             streamer=streamer  # Use transformers streamer kwarg
         )
 
@@ -604,6 +606,7 @@ class Qwen3TTSEngineAdapter:
             temperature=params.get('temperature', 0.9),
             repetition_penalty=params.get('repetition_penalty', 1.05),
             max_new_tokens=max_new_tokens,
+            seed=params.get('seed', 0),
             streamer=streamer  # Use transformers streamer kwarg
         )
 

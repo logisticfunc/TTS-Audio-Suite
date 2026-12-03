@@ -72,6 +72,9 @@ class Qwen3TTSIsolatedProxy:
         if not hasattr(model_management, "LoadedModel") or not hasattr(model_management, "current_loaded_models"):
             return
 
+        if any(loaded is self._comfy_loaded_model for loaded in model_management.current_loaded_models):
+            return
+
         try:
             loaded_model = model_management.LoadedModel(self)
             loaded_model.real_model = weakref.ref(self)
@@ -130,6 +133,7 @@ class Qwen3TTSIsolatedProxy:
         process = getattr(self._session, "_process", None)
         if not self._initialized or process is None or process.poll() is not None:
             self._initialize_remote_engine()
+        self._register_with_comfy_model_management()
 
     def _serialize_ref_audio(self, ref_audio: Any, bundle_dir: Path) -> Optional[Dict[str, Any]]:
         if ref_audio is None:
@@ -300,7 +304,7 @@ class Qwen3TTSIsolatedProxy:
         return self
 
     def loaded_size(self) -> int:
-        return self._estimated_memory_size if str(self.device).startswith("cuda") else 0
+        return self._estimated_memory_size if self._initialized and self.current_loaded_device().type != "cpu" else 0
 
     def model_size(self) -> int:
         return self._estimated_memory_size
@@ -312,7 +316,7 @@ class Qwen3TTSIsolatedProxy:
         return self._estimated_memory_size
 
     def model_offloaded_memory(self) -> int:
-        return 0 if str(self.device).startswith("cuda") else self._estimated_memory_size
+        return self._estimated_memory_size - self.loaded_size()
 
     def model_mmap_residency(self, free: bool = False) -> tuple[int, int]:
         return 0, self._estimated_memory_size
@@ -341,6 +345,8 @@ class Qwen3TTSIsolatedProxy:
     def current_loaded_device(self) -> torch.device:
         if str(self.device).startswith("cuda") and torch.cuda.is_available():
             return torch.device("cuda", torch.cuda.current_device())
+        if str(self.device).startswith("mps"):
+            return torch.device("mps")
         return torch.device("cpu")
 
     def partially_load(self, device: str, extra_memory: int, force_patch_weights: bool = False) -> int:
@@ -351,7 +357,7 @@ class Qwen3TTSIsolatedProxy:
         return self.partially_unload("cpu", ram_to_unload)
 
     def partially_unload(self, device: str, memory_to_free: int) -> int:
-        freed = self._estimated_memory_size if str(self.device).startswith("cuda") else 0
+        freed = self.loaded_size()
         self.cleanup(unregister=False)
         return freed
 
