@@ -3,6 +3,7 @@ import ast
 import io
 import json
 import logging
+import os
 import sys
 import types
 import traceback
@@ -14,7 +15,7 @@ from unittest.mock import patch
 import torch
 
 SUITE = Path(__file__).resolve().parents[2]
-COMFY = SUITE.parents[1]
+COMFY = Path(os.environ.get("COMFYUI_PATH", SUITE.parents[1]))
 
 
 def definitions(path, names, env):
