@@ -1,11 +1,18 @@
 """Exercise Qwen cache policy without importing unrelated engines or weights."""
+import importlib.util
 import re
 import sys
 import types
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
-from test_qwen3_mps_contract import SUITE, definitions
+helper_spec = importlib.util.spec_from_file_location(
+    "qwen3_contract_helpers", Path(__file__).with_name("test_qwen3_mps_contract.py")
+)
+helpers = importlib.util.module_from_spec(helper_spec)
+helper_spec.loader.exec_module(helpers)
+SUITE, definitions = helpers.SUITE, helpers.definitions
 
 
 class AudioCacheContract(unittest.TestCase):
