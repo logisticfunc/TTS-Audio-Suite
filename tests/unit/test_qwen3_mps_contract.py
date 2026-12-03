@@ -12,7 +12,10 @@ from pathlib import Path
 from runpy import run_path
 from unittest.mock import patch
 
+import pytest
 import torch
+
+pytestmark = pytest.mark.unit
 
 SUITE = Path(__file__).resolve().parents[2]
 COMFY = Path(run_path(str(SUITE / "tests/env_config.py"))["COMFYUI_ROOT"])

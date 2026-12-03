@@ -7,6 +7,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+import pytest
+
+pytestmark = pytest.mark.unit
+
 helper_spec = importlib.util.spec_from_file_location(
     "qwen3_contract_helpers", Path(__file__).with_name("test_qwen3_mps_contract.py")
 )
