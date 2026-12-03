@@ -231,7 +231,8 @@ class Qwen3TTSProcessor:
                     seed: int,
                     enable_chunking: bool = True,
                     max_chars_per_chunk: int = 400,
-                    apply_edit_postprocessing: bool = True) -> List[Dict]:
+                    apply_edit_postprocessing: bool = True,
+                    enable_audio_cache: bool = True) -> List[Dict]:
         """
         Process text and generate audio.
 
@@ -241,6 +242,7 @@ class Qwen3TTSProcessor:
             seed: Random seed for generation
             enable_chunking: Whether to chunk long text
             max_chars_per_chunk: Maximum characters per chunk
+            enable_audio_cache: Read and write generated audio cache
 
         Returns:
             List of audio segments
@@ -249,6 +251,7 @@ class Qwen3TTSProcessor:
         # Add seed to params
         params = self.config.copy()
         params['seed'] = seed
+        params['enable_audio_cache'] = enable_audio_cache
 
         # Map language to Qwen3-TTS format
         if 'language' in params:

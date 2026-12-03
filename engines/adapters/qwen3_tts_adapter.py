@@ -376,7 +376,8 @@ class Qwen3TTSEngineAdapter:
         )
 
         # Check cache
-        cached_audio = self.audio_cache.get_cached_audio(cache_key)
+        enable_cache = params.get('enable_audio_cache', True)
+        cached_audio = self.audio_cache.get_cached_audio(cache_key) if enable_cache else None
         if cached_audio:
             char_desc = character_name or 'narrator'
             print(f"💾 Using cached Qwen3-TTS audio for '{char_desc}': '{text[:30]}...'")
@@ -415,8 +416,9 @@ class Qwen3TTSEngineAdapter:
         audio_tensor = self._convert_output_to_tensor(wavs, sr)
 
         # Cache the result
-        duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
-        self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
+        if enable_cache:
+            duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
+            self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
 
         return audio_tensor
 
@@ -461,7 +463,8 @@ class Qwen3TTSEngineAdapter:
         )
 
         # Check cache
-        cached_audio = self.audio_cache.get_cached_audio(cache_key)
+        enable_cache = params.get('enable_audio_cache', True)
+        cached_audio = self.audio_cache.get_cached_audio(cache_key) if enable_cache else None
         if cached_audio:
             char_desc = character_name or 'narrator'
             print(f"💾 Using cached Qwen3-TTS VoiceDesign audio for '{char_desc}': '{text[:30]}...'")
@@ -499,8 +502,9 @@ class Qwen3TTSEngineAdapter:
         audio_tensor = self._convert_output_to_tensor(wavs, sr)
 
         # Cache the result
-        duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
-        self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
+        if enable_cache:
+            duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
+            self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
 
         return audio_tensor
 
@@ -574,7 +578,8 @@ class Qwen3TTSEngineAdapter:
         )
 
         # Check cache
-        cached_audio = self.audio_cache.get_cached_audio(cache_key)
+        enable_cache = params.get('enable_audio_cache', True)
+        cached_audio = self.audio_cache.get_cached_audio(cache_key) if enable_cache else None
         if cached_audio:
             char_desc = character_name or 'narrator'
             print(f"💾 Using cached Qwen3-TTS VoiceClone audio for '{char_desc}': '{text[:30]}...'")
@@ -614,8 +619,9 @@ class Qwen3TTSEngineAdapter:
         audio_tensor = self._convert_output_to_tensor(wavs, sr)
 
         # Cache the result
-        duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
-        self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
+        if enable_cache:
+            duration = self.audio_cache._calculate_duration(audio_tensor, 'qwen3_tts')
+            self.audio_cache.cache_audio(cache_key, audio_tensor, duration)
 
         return audio_tensor
 

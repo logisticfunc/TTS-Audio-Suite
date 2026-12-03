@@ -2088,7 +2088,8 @@ Back to the main narrator voice for the conclusion.""",
                     voice_mapping=voice_mapping,
                     seed=seed,
                     enable_chunking=enable_chunking,
-                    max_chars_per_chunk=max_chars_per_chunk
+                    max_chars_per_chunk=max_chars_per_chunk,
+                    enable_audio_cache=enable_audio_cache
                 )
 
                 # Combine audio segments
