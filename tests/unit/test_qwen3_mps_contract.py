@@ -3,19 +3,19 @@ import ast
 import io
 import json
 import logging
-import os
 import sys
 import types
 import traceback
 import unittest
 import weakref
 from pathlib import Path
+from runpy import run_path
 from unittest.mock import patch
 
 import torch
 
 SUITE = Path(__file__).resolve().parents[2]
-COMFY = Path(os.environ.get("COMFYUI_PATH", SUITE.parents[1]))
+COMFY = Path(run_path(str(SUITE / "tests/env_config.py"))["COMFYUI_ROOT"])
 
 
 def definitions(path, names, env):
